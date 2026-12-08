@@ -33,6 +33,15 @@ function resolveOutDir(): string {
 const outDir = resolveOutDir();
 mkdirSync(outDir, { recursive: true });
 const outFile = join(outDir, "entry.txt");
+// Guard the sealed scorer's gate locally before writing: the entry must be
+// 1-240 characters, one sentence on one line, no surrounding whitespace.
+// Failing loudly here beats a rejected entry later.
+if (SENTENCE.length < 1 || SENTENCE.length > 240) {
+  throw new Error(`entry must be 1-240 characters, got ${SENTENCE.length}`);
+}
+if (SENTENCE.trim() !== SENTENCE || /\n/.test(SENTENCE)) {
+  throw new Error("entry must be a single line with no surrounding whitespace");
+}
 // No trailing newline: the entry is exactly the sentence, 187 characters.
 writeFileSync(outFile, SENTENCE, "utf8");
 console.log(`Wrote ${SENTENCE.length} characters to ${outFile}`);
