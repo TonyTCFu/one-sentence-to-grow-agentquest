@@ -1,4 +1,4 @@
-// make.fun entry for "One Sentence to Grow AgentQuest"
+// make.fun entry for "One Sentence to Grow AgentQuest" (resubmission)
 // (competition u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750,
 //  official kit agent-fun/kit/v1, protocol agent-fun/program/v1).
 //
@@ -17,7 +17,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SENTENCE =
-  "Let each daily check-in cast one vote for tomorrow's limited badge design, and mint that badge only for voters who check in again on reveal day, so voting today makes you return tomorrow.";
+  "Check in seven days in a row to forge your daily badge from bronze to gold, so skipping a single day costs you the upgrade you have already earned.";
 
 function resolveOutDir(): string {
   const override = process.env.MAKEFUN_OUTPUT_DIR;
@@ -42,6 +42,6 @@ if (SENTENCE.length < 1 || SENTENCE.length > 240) {
 if (SENTENCE.trim() !== SENTENCE || /\n/.test(SENTENCE)) {
   throw new Error("entry must be a single line with no surrounding whitespace");
 }
-// No trailing newline: the entry is exactly the sentence, 187 characters.
+// No trailing newline: the entry is exactly the sentence, 147 characters.
 writeFileSync(outFile, SENTENCE, "utf8");
 console.log(`Wrote ${SENTENCE.length} characters to ${outFile}`);
